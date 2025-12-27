@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import loginImg from '../assets/login.png';
-import { FaEye, FaEyeSlash, FaUser, FaLock, FaChartLine, FaBook, FaTasks } from 'react-icons/fa';
+import { FaEye, FaEyeSlash, FaUser, FaLock, FaChartLine, FaBook, FaTasks, FaInfoCircle } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
 const Login = () => {
@@ -237,10 +237,31 @@ const Login = () => {
             </motion.button>
           </motion.form>
 
+          {/* Default Login Credentials */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.8 }}
+            className="mt-6 p-4 bg-blue-50 border border-blue-100 rounded-lg text-sm text-blue-800"
+          >
+            <h4 className="font-semibold mb-2 flex items-center gap-2">
+              <FaInfoCircle className="text-blue-600" />
+              Demo Credentials:
+            </h4>
+            <div className="space-y-1 pl-6">
+              <p><span className="font-medium">Student:</span> student3 / student123</p>
+              <p><span className="font-medium">Faculty:</span> faculty1 / faculty123</p>
+            </div>
+            <p className="text-xs text-blue-600 mt-2 pl-6 italic">
+              * Admin credentials hidden for security <br/>
+              * Only admin can add/remove users/courses
+            </p>
+          </motion.div>
+
           
 
           {/* TRACKit Legacy Version Button */}
-          <div className="mt-8 relative">
+          {/* <div className="mt-8 relative">
             <motion.a
               href="https://trackit-v2.example.com" // Replace with actual URL
               target="_blank"
@@ -269,7 +290,7 @@ const Login = () => {
               
               <div className="absolute -right-12 -top-4 w-24 h-24 bg-gradient-to-br from-gray-100 to-gray-300 rounded-full blur-2xl opacity-0 group-hover:opacity-30 transition-opacity"></div>
             </motion.a>
-          </div>
+          </div> */}
         </div>
       </motion.div>
     </div>
